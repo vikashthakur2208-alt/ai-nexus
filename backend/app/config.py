@@ -17,6 +17,15 @@ def _get_float(name, default):
     return float(raw) if raw.strip() else default
 
 
+def _get_bool(name, default=False):
+    raw = os.environ.get(name, "").strip().lower()
+    if raw in ("1", "true", "yes", "on"):
+        return True
+    if raw in ("0", "false", "no", "off"):
+        return False
+    return default
+
+
 @dataclass(frozen=True)
 class Settings:
     provider_a_model: str = ""
@@ -31,6 +40,8 @@ class Settings:
     daily_request_limit_per_user: int = 50
     monthly_spend_cap_usd: float = 20.0
     max_tokens_per_question: int = 4000
+    # Local demo/test mode only: clearly-labelled FAKE providers, no network.
+    use_mock_providers: bool = False
 
     @classmethod
     def from_env(cls):
@@ -46,6 +57,7 @@ class Settings:
             daily_request_limit_per_user=_get_int("DAILY_REQUEST_LIMIT_PER_USER", 50),
             monthly_spend_cap_usd=_get_float("MONTHLY_SPEND_CAP_USD", 20.0),
             max_tokens_per_question=_get_int("MAX_TOKENS_PER_QUESTION", 4000),
+            use_mock_providers=_get_bool("USE_MOCK_PROVIDERS", False),
         )
 
     @property
