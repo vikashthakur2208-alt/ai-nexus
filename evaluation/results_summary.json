@@ -1,0 +1,55 @@
+{
+  "by_category": {
+    "ambiguous request": {
+      "b_completed": 10,
+      "b_revised": 0,
+      "n": 10
+    },
+    "factual": {
+      "b_completed": 10,
+      "b_revised": 2,
+      "n": 10
+    },
+    "false premise": {
+      "b_completed": 10,
+      "b_revised": 2,
+      "n": 10
+    },
+    "multi-part instruction": {
+      "b_completed": 10,
+      "b_revised": 3,
+      "n": 10
+    }
+  },
+  "experiment_a_master_only": {
+    "avg_latency_s": 2e-06,
+    "completed": 40,
+    "failed": 0,
+    "model_calls_per_question": 1
+  },
+  "experiment_b_master_critic_revision": {
+    "avg_latency_s": 1.5e-05,
+    "avg_model_calls_per_question": 2.175,
+    "completed": 40,
+    "failed": 0,
+    "path_counts": {
+      "master_only": 33,
+      "revised": 7
+    },
+    "total_model_calls": 87,
+    "verdict_counts": {
+      "accept": 33,
+      "revise": 7
+    }
+  },
+  "generated_on": "2026-12-14",
+  "mode": "mock",
+  "n_questions": 40,
+  "notes": [
+    "MOCK RUN: FAKE offline rule-based test providers (not Meta AI, no network, no model). Metrics are orchestration plumbing checks only.",
+    "Blind human scoring per rubric.md is NOT done by this script; no accuracy/hallucination claim is made from this summary.",
+    "40-question pilot is preliminary, not proof of broad reliability."
+  ],
+  "provider_label": "MOCK fake offline providers (not Meta AI)",
+  "questions_sha256": "76914a161a367c1fc1a804fe12c4ed6e8ea0324f760645f7ff5174d9787fc75e"
+}
